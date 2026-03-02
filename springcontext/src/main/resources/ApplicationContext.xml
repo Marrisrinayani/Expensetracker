@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans
+        https://www.springframework.org/schema/beans/spring-beans.xsd">
+    <bean id="msg" class="java.lang.String">
+        <constructor-arg value="Hello, Spring!"/>
+    </bean>
+
+    <bean id="helloService" class="com.example.springcontext.HelloService">
+        <constructor-arg name="message" value="Spring Constructor Injection"/>
+    </bean>
+    <!-- Payment Bean -->
+
+    <bean id="upiPaymentService" class="com.example.springcontext.UpiPaymentService"/>
+    <bean id="debitcardService" class="com.example.springcontext.DebitcardService"/>
+    <bean id="creditcardservice" class ="com.example.springcontext.CreditService"/>
+    <bean id="email" class="com.example.springcontext.Email"/>
+
+    <!-- ExpenseTracker Bean -->
+    <bean id="expenseTracker"
+          class="com.example.springcontext.ExpenseTracker">
+
+        <!-- Setter Injection -->
+        <property name="PaymentService" ref="upiPaymentService"/>
+        <property name="NotificationService" ref="email"/>
+    </bean>
+</beans>
